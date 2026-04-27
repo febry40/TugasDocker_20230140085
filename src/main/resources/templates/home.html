@@ -1,15 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Home</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Flexbox to keep footer at the bottom */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 22px; font-weight: bold; }
+
+        /* Body (Main) Styles */
+        main {
+            flex: 1; /* Pushes the footer down */
+            width: 700px;
+            margin: 40px auto;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+        p { font-size: 14px; margin-bottom: 15px; }
+        a { color: #007bff; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 15px;}
+        a:hover { text-decoration: underline; }
+        h3 { font-size: 16px; font-weight: bold; margin: 20px 0 10px; }
+
+        /* Table Styles */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        thead tr { background-color: #333; color: white; }
+        th, td { padding: 10px 12px; text-align: center; font-size: 14px; border: 1px solid #ccc; }
+        tbody tr:nth-child(even) { background-color: #f2f2f2; }
+        tbody tr:nth-child(odd) { background-color: #ffffff; }
+        .no-data { text-align: center; color: #666; padding: 10px; }
+
+        /* Footer Styles */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-<h1>Welcome</h1>
+<main>
+    <img th:src="@{/images/foto.jpg}" alt="Welcome Image" class="hero-image">
 
-<p>JIKA "CINTA ITU BUTA",Buat ap ada bikini</p>
+    <h2>Be Urself</h2>
+    <a href="/form">+ Input Data Mahasiswa</a>
 
-<img src="/images/foto.jpg" alt="foto home" width="500">
+    <h3>Data Mahasiswa</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jenis Kelamin</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(userList)}">
+            <td colspan="4" class="no-data">Belum ada data</td>
+        </tr>
+        <tr th:each="user, iterStat : ${userList}">
+            <td th:text="${iterStat.count}"></td>
+            <td th:text="${user.nama}"></td>
+            <td th:text="${user.nim}"></td>
+            <td th:text="${user.jenisKelamin}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/logout">Logout</a>
+</main>
+
+<footer>
+    <p>Sistem Informasi Mahasiswa &copy; 2023</p>
+</footer>
 
 </body>
+</html>
 </html>

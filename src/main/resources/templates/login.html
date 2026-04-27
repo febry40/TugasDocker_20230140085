@@ -1,22 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Login</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; }
+        .header { background-color: #f8f8f8; border-bottom: 1px solid #ddd; padding: 10px 20px; }
+        .header h3 { font-size: 16px; color: #333; }
+        .container { width: 600px; margin: 40px auto; background: #f8f8f8; border: 1px solid #ddd; padding: 30px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; color: #333; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 8px; margin-bottom: 15px;
+            border: 1px solid #ccc; background-color: #fff; font-size: 14px;
+        }
+        button[type="submit"] {
+            background-color: #007bff; color: white; border: none;
+            padding: 8px 20px; cursor: pointer; font-size: 14px; border-radius: 4px;
+        }
+        button[type="submit"]:hover { background-color: #0056b3; }
+        .error { color: red; margin-top: 10px; font-size: 14px; }
+    </style>
 </head>
 <body>
-
-<h2>Login Page</h2>
-
-<form action="/login" method="post">
-    <label>Username:</label>
-    <input type="text" name="username">
-
-    <label>Password:</label>
-    <input type="password" name="password">
-
-    <button type="submit">Login</button>
-</form>
-
+<div class="header"><h3>Login Page</h3></div>
+<div class="container">
+    <form action="/login" method="post">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+</div>
 </body>
 </html>

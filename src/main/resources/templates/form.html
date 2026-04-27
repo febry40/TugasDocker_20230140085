@@ -1,28 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Form</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <title>Form Input Mahasiswa</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; }
+        .header { background-color: #f8f8f8; border-bottom: 1px solid #ddd; padding: 10px 20px; }
+        .header h3 { font-size: 16px; color: #333; }
+        .container { width: 600px; margin: 40px auto; background: #f8f8f8; border: 1px solid #ddd; padding: 30px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; color: #333; }
+        input[type="text"] {
+            width: 100%; padding: 8px; margin-bottom: 15px;
+            border: 1px solid #ccc; background-color: #fff; font-size: 14px;
+        }
+        .radio-group { margin-bottom: 15px; }
+        .radio-group label { display: inline; margin-left: 5px; }
+        .radio-group div { margin-bottom: 5px; }
+        button[type="submit"] {
+            background-color: #007bff; color: white; border: none;
+            padding: 8px 20px; cursor: pointer; font-size: 14px; border-radius: 4px;
+        }
+        button[type="submit"]:hover { background-color: #0056b3; }
+        a { color: #007bff; text-decoration: none; font-size: 14px; display: block; margin-top: 10px; }
+        a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
+<div class="header"><h3>Form Input Mahasiswa</h3></div>
+<div class="container">
+    <form action="/form" method="post">
+        <label>Nama:</label>
+        <input type="text" name="nama" required>
 
-<h2>Input Data Mahasiswa</h2>
+        <label>NIM:</label>
+        <input type="text" name="nim" required>
 
-<form action="/submit" method="post">
-    <label>Nama:</label>
-    <input type="text" name="nama">
+        <label>Jenis Kelamin:</label>
+        <div class="radio-group">
+            <div>
+                <input type="radio" name="jenisKelamin" value="Laki-laki" required>
+                <label>Laki-laki</label>
+            </div>
+            <div>
+                <input type="radio" name="jenisKelamin" value="Perempuan">
+                <label>Perempuan</label>
+            </div>
+        </div>
 
-    <label>NIM:</label>
-    <input type="text" name="nim">
-
-    <label>Jenis Kelamin:</label>
-    <select name="jk">
-        <option>Laki-laki</option>
-        <option>Perempuan</option>
-    </select>
-
-    <button type="submit">Submit</button>
-</form>
-
+        <button type="submit">Submit</button>
+    </form>
+    <a href="/home">Kembali ke Home</a>
+</div>
 </body>
 </html>
